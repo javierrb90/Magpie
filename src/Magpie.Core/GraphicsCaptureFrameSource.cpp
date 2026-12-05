@@ -320,6 +320,23 @@ bool GraphicsCaptureFrameSource::_StartCapture() noexcept {
 		return true;
 	}
 
+	// Fork: la ventana de escalado es propiedad (owner) de la ventana de origen, y Graphics
+	// Capture incluye en la captura de una ventana las ventanas propias que están visibles al
+	// iniciar la sesión. Al reiniciar la captura (p. ej. cuando el cursor sale de la ventana
+	// de escalado y vuelve a mostrarse) la ventana de escalado ya es visible, así que Magpie
+	// se capturaba a sí mismo y se producía un bucle de realimentación. Se quita el owner
+	// temporalmente mientras se crea e inicia la sesión.
+	const HWND hwndScaling = ScalingWindow::Get().Handle();
+	const HWND hwndOwner = hwndScaling ? GetWindowOwner(hwndScaling) : NULL;
+	if (hwndOwner) {
+		SetWindowLongPtr(hwndScaling, GWLP_HWNDPARENT, 0);
+	}
+	auto restoreOwner = wil::scope_exit([&] {
+		if (hwndOwner) {
+			SetWindowLongPtr(hwndScaling, GWLP_HWNDPARENT, (LONG_PTR)hwndOwner);
+		}
+	});
+
 	try {
 		// 创建帧缓冲池。帧的尺寸和 _captureItem.Size() 不同
 		_captureFramePool = winrt::Direct3D11CaptureFramePool::Create(
