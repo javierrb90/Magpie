@@ -204,8 +204,8 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE73F;" />
 					</local:SettingsCard.HeaderIcon>
-					<local:ShortcutControl x:Uid="Profile_General_ReducedScaleShortcut_ShortcutControl"
-					                       IsReducedScale="True"
+					<local:ShortcutControl x:Name="ReducedScaleShortcutControl"
+					                       x:Uid="Profile_General_ReducedScaleShortcut_ShortcutControl"
 					                       ProfileIndex="{x:Bind ViewModel.ProfileIndex, Mode=OneWay}">
 						<local:ShortcutControl.Action>
 							<local:ShortcutAction>Scale</local:ShortcutAction>
