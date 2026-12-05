@@ -133,7 +133,7 @@ struct Profile {
 	Shortcut reducedScaleShortcut;
 
 	// Fork: tamaño de la imagen al escalar con reducedScaleShortcut, como fracción del
-	// tamaño máximo que cabe en pantalla (0.3~1)
+	// tamaño máximo que cabe en pantalla (0.5~1 desde la interfaz, de 5 en 5 %)
 	float reducedScaleFactor = 0.8f;
 
 	bool isPackaged = false;

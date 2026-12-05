@@ -129,8 +129,8 @@ struct ProfileViewModel : ProfileViewModelT<ProfileViewModel>,
 	double MaxFrameRate() const noexcept;
 	void MaxFrameRate(double value);
 
-	double ReducedScalePercent() const noexcept;
-	void ReducedScalePercent(double value);
+	int ReducedScaleIndex() const noexcept;
+	void ReducedScaleIndex(int value);
 
 	bool IsCaptureTitleBar() const noexcept;
 	void IsCaptureTitleBar(bool value);

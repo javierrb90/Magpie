@@ -59,8 +59,8 @@ namespace Magpie {
 
 		Boolean IsFrameRateLimiterEnabled;
 		Double MaxFrameRate;
-		// Fork: tamaño del escalado reducido, en % (30~100)
-		Double ReducedScalePercent;
+		// Fork: tamaño del escalado reducido; índice de 50 %, 55 %, ..., 100 %
+		Int32 ReducedScaleIndex;
 
 		Boolean IsCaptureTitleBar;
 		Boolean CanCaptureTitleBar { get; };

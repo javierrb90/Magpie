@@ -665,13 +665,18 @@ void ProfileViewModel::MaxFrameRate(double value) {
 	RaisePropertyChanged(L"MaxFrameRate");
 }
 
-double ProfileViewModel::ReducedScalePercent() const noexcept {
-	return std::round(_data->reducedScaleFactor * 100.0);
+// Fork: las opciones del ComboBox van de 50 % a 100 % de 5 en 5
+int ProfileViewModel::ReducedScaleIndex() const noexcept {
+	const int idx = (int)std::lround((_data->reducedScaleFactor * 100.0f - 50.0f) / 5.0f);
+	return std::clamp(idx, 0, 10);
 }
 
-void ProfileViewModel::ReducedScalePercent(double value) {
-	// 用户已清空数字框则重置为 80%
-	const float factor = std::isnan(value) ? 0.8f : std::clamp((float)value, 30.0f, 100.0f) / 100.0f;
+void ProfileViewModel::ReducedScaleIndex(int value) {
+	if (value < 0 || value > 10) {
+		return;
+	}
+
+	const float factor = (50 + value * 5) / 100.0f;
 	if (_data->reducedScaleFactor == factor) {
 		return;
 	}
@@ -679,7 +684,7 @@ void ProfileViewModel::ReducedScalePercent(double value) {
 	_data->reducedScaleFactor = factor;
 	AppSettings::Get().SaveAsync();
 
-	RaisePropertyChanged(L"ReducedScalePercent");
+	RaisePropertyChanged(L"ReducedScaleIndex");
 }
 
 bool ProfileViewModel::IsCaptureTitleBar() const noexcept {
