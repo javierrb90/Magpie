@@ -48,6 +48,9 @@ static void ListEffects(std::vector<std::wstring>& result, std::wstring_view pre
 }
 
 fire_and_forget EffectsService::Initialize() {
+	// Fork: se marca antes de pasar a segundo plano, en el hilo principal
+	_isInitializeCalled = true;
+
 	co_await resume_background();
 
 	std::vector<std::wstring> effectNames;
@@ -101,6 +104,12 @@ fire_and_forget EffectsService::Initialize() {
 }
 
 void EffectsService::Uninitialize() noexcept {
+	// Fork: si Initialize nunca se llamó (p. ej. el proceso se relanza como administrador
+	// nada más arrancar), esperar bloquearía el proceso para siempre al salir.
+	if (!_isInitializeCalled) {
+		return;
+	}
+
 	// 等待解析完成，防止退出时崩溃
 	_WaitForInitialize();
 }

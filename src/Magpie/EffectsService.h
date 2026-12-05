@@ -45,6 +45,8 @@ private:
 	phmap::flat_hash_map<std::wstring, uint32_t> _effectsMap;
 	std::atomic<bool> _initialized = false;
 	bool _initializedCache = false;
+	// Fork: Initialize se ha llamado (Uninitialize no debe esperar si no)
+	bool _isInitializeCalled = false;
 };
 
 }
