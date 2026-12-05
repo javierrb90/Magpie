@@ -37,6 +37,7 @@ enum class AutoScale {
 struct Profile {
 	void Copy(const Profile& other) noexcept {
 		scalingMode = other.scalingMode;
+		reducedScaleFactor = other.reducedScaleFactor;
 		autoScale = other.autoScale;
 		initialWindowedScaleFactor = other.initialWindowedScaleFactor;
 		customInitialWindowedScaleFactor = other.customInitialWindowedScaleFactor;
@@ -129,6 +130,11 @@ struct Profile {
 	// 每个配置文件独立的热键：使用此配置文件缩放前台窗口（不复制到新配置文件）
 	Shortcut scaleShortcut;
 	Shortcut windowedModeScaleShortcut;
+	Shortcut reducedScaleShortcut;
+
+	// Fork: tamaño de la imagen al escalar con reducedScaleShortcut, como fracción del
+	// tamaño máximo que cabe en pantalla (0.3~1)
+	float reducedScaleFactor = 0.8f;
 
 	bool isPackaged = false;
 	bool isCroppingEnabled = false;

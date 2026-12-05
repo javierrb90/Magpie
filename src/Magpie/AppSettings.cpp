@@ -137,6 +137,10 @@ static void WriteProfile(rapidjson::PrettyWriter<rapidjson::StringBuffer>& write
 	writer.Uint(EncodeShortcut(profile.scaleShortcut));
 	writer.Key("windowedModeScaleShortcut");
 	writer.Uint(EncodeShortcut(profile.windowedModeScaleShortcut));
+	writer.Key("reducedScaleShortcut");
+	writer.Uint(EncodeShortcut(profile.reducedScaleShortcut));
+	writer.Key("reducedScaleFactor");
+	writer.Double(profile.reducedScaleFactor);
 
 	writer.Key("croppingEnabled");
 	writer.Bool(profile.isCroppingEnabled);
@@ -1084,6 +1088,16 @@ bool AppSettings::_LoadProfile(
 		if (JsonHelper::ReadUInt(profileObj, "windowedModeScaleShortcut", value)) {
 			DecodeShortcut(value, profile.windowedModeScaleShortcut);
 		}
+		value = 0;
+		if (JsonHelper::ReadUInt(profileObj, "reducedScaleShortcut", value)) {
+			DecodeShortcut(value, profile.reducedScaleShortcut);
+		}
+	}
+
+	JsonHelper::ReadFloat(profileObj, "reducedScaleFactor", profile.reducedScaleFactor);
+	if (!(profile.reducedScaleFactor >= 0.3f - FLOAT_EPSILON<float> &&
+		profile.reducedScaleFactor <= 1.0f + FLOAT_EPSILON<float>)) {
+		profile.reducedScaleFactor = 0.8f;
 	}
 
 	return true;

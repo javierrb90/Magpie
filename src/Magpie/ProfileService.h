@@ -1,6 +1,7 @@
 #pragma once
 #include "Event.h"
 #include "Singleton.h"
+#include "Shortcut.h"
 
 namespace Magpie {
 
@@ -36,9 +37,9 @@ public:
 	// profileIdx < 0 表示默认配置
 	Profile& GetProfileOrDefault(int profileIdx) noexcept;
 
-	const Shortcut& GetProfileShortcut(int profileIdx, bool windowedMode) noexcept;
+	const Shortcut& GetProfileShortcut(int profileIdx, ProfileShortcutKind kind) noexcept;
 
-	void SetProfileShortcut(int profileIdx, bool windowedMode, const Shortcut& value);
+	void SetProfileShortcut(int profileIdx, ProfileShortcutKind kind, const Shortcut& value);
 
 	Event<Profile&> ProfileAdded;
 	Event<uint32_t> ProfileRenamed;

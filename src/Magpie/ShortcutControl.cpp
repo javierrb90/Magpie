@@ -129,6 +129,25 @@ void ShortcutControl::ProfileIndex(int value) {
 	_UpdateShortcut();
 }
 
+void ShortcutControl::IsReducedScale(bool value) {
+	if (_isReducedScale == value) {
+		return;
+	}
+
+	_isReducedScale = value;
+	RaisePropertyChanged(L"IsReducedScale");
+
+	_UpdateShortcut();
+}
+
+::Magpie::ProfileShortcutKind ShortcutControl::_ProfileShortcutKind() const noexcept {
+	if (_isReducedScale) {
+		return ::Magpie::ProfileShortcutKind::ReducedScale;
+	}
+	return Action() == ShortcutAction::WindowedModeScale ?
+		::Magpie::ProfileShortcutKind::WindowedModeScale : ::Magpie::ProfileShortcutKind::Scale;
+}
+
 void ShortcutControl::Title(hstring value) {
 	if (_title == value) {
 		return;
@@ -148,11 +167,11 @@ void ShortcutControl::_ShortcutDialog_Closing(ContentDialog const&, ContentDialo
 
 	if (args.Result() == ContentDialogResult::Secondary && _IsProfileShortcut()) {
 		ProfileService::Get().SetProfileShortcut(
-			_profileIdx, Action() == ShortcutAction::WindowedModeScale, Shortcut{});
+			_profileIdx, _ProfileShortcutKind(), Shortcut{});
 	} else if (args.Result() == ContentDialogResult::Primary) {
 		if (_IsProfileShortcut()) {
 			ProfileService::Get().SetProfileShortcut(
-				_profileIdx, Action() == ShortcutAction::WindowedModeScale, _previewShortcut);
+				_profileIdx, _ProfileShortcutKind(), _previewShortcut);
 		} else {
 			AppSettings::Get().SetShortcut(Action(), _previewShortcut);
 		}
@@ -294,11 +313,11 @@ void ShortcutControl::_UpdateShortcut() {
 			return;
 		}
 
-		const bool windowedMode = action == ShortcutAction::WindowedModeScale;
-		_shortcut = ProfileService::Get().GetProfileShortcut(_profileIdx, windowedMode);
+		const ::Magpie::ProfileShortcutKind kind = _ProfileShortcutKind();
+		_shortcut = ProfileService::Get().GetProfileShortcut(_profileIdx, kind);
 		// 空热键允许存在（表示未设置），不显示为错误
 		_isError = !_shortcut.IsEmpty() &&
-			ShortcutService::Get().IsProfileShortcutError(_profileIdx, windowedMode);
+			ShortcutService::Get().IsProfileShortcutError(_profileIdx, kind);
 	} else {
 		_shortcut = AppSettings::Get().GetShortcut(action);
 		// 此时 ShortcutService 中的回调已执行

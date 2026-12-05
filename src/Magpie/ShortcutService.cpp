@@ -153,9 +153,9 @@ void ShortcutService::_RegisterShortcut(ShortcutAction action) {
 	}
 }
 
-bool ShortcutService::IsProfileShortcutError(int profileIdx, bool windowedMode) const noexcept {
+bool ShortcutService::IsProfileShortcutError(int profileIdx, ProfileShortcutKind kind) const noexcept {
 	for (const _ProfileShortcutInfo& info : _profileShortcutInfos) {
-		if (info.profileIdx == profileIdx && info.windowedMode == windowedMode) {
+		if (info.profileIdx == profileIdx && info.kind == kind) {
 			return info.isError;
 		}
 	}
@@ -197,8 +197,12 @@ void ShortcutService::_RegisterProfileShortcuts() {
 
 	// -1 为默认配置
 	for (int profileIdx = -1; profileIdx < profileCount; ++profileIdx) {
-		for (bool windowedMode : { false, true }) {
-			const Shortcut& shortcut = profileService.GetProfileShortcut(profileIdx, windowedMode);
+		for (ProfileShortcutKind kind : {
+			ProfileShortcutKind::Scale,
+			ProfileShortcutKind::WindowedModeScale,
+			ProfileShortcutKind::ReducedScale
+		}) {
+			const Shortcut& shortcut = profileService.GetProfileShortcut(profileIdx, kind);
 			if (shortcut.IsEmpty()) {
 				continue;
 			}
@@ -206,7 +210,7 @@ void ShortcutService::_RegisterProfileShortcuts() {
 			_ProfileShortcutInfo& info = _profileShortcutInfos.emplace_back();
 			info.shortcut = shortcut;
 			info.profileIdx = profileIdx;
-			info.windowedMode = windowedMode;
+			info.kind = kind;
 
 			if (ShortcutHelper::CheckShortcut(shortcut) != ShortcutError::NoError) {
 				info.isError = true;
@@ -235,7 +239,7 @@ void ShortcutService::_FireProfileShortcut(size_t infoIdx) {
 	}
 
 	info.lastFireTime = cur;
-	ProfileShortcutActivated.Invoke(info.profileIdx, info.windowedMode);
+	ProfileShortcutActivated.Invoke(info.profileIdx, info.kind);
 }
 
 void ShortcutService::_FireShortcut(ShortcutAction action) {
@@ -357,12 +361,12 @@ LRESULT CALLBACK ShortcutService::_LowLevelKeyboardProc(int nCode, WPARAM wParam
 
 			// 热键可能在回调执行前被重新注册，因此按配置文件查找而不是按索引
 			const int profileIdx = profileInfo.profileIdx;
-			const bool windowedMode = profileInfo.windowedMode;
-			App::Get().Dispatcher().TryEnqueue([profileIdx, windowedMode]() {
+			const ProfileShortcutKind kind = profileInfo.kind;
+			App::Get().Dispatcher().TryEnqueue([profileIdx, kind]() {
 				ShortcutService& service = Get();
 				for (size_t j = 0; j < service._profileShortcutInfos.size(); ++j) {
 					const _ProfileShortcutInfo& curInfo = service._profileShortcutInfos[j];
-					if (curInfo.profileIdx == profileIdx && curInfo.windowedMode == windowedMode) {
+					if (curInfo.profileIdx == profileIdx && curInfo.kind == kind) {
 						Logger::Get().Info(fmt::format("配置文件热键 {} 激活（Keyboard Hook）", profileIdx));
 						service._FireProfileShortcut(j);
 						break;

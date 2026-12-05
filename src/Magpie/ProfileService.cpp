@@ -284,14 +284,23 @@ Profile& ProfileService::GetProfileOrDefault(int profileIdx) noexcept {
 	return profileIdx < 0 ? DefaultProfile() : GetProfile((uint32_t)profileIdx);
 }
 
-const Shortcut& ProfileService::GetProfileShortcut(int profileIdx, bool windowedMode) noexcept {
-	const Profile& profile = GetProfileOrDefault(profileIdx);
-	return windowedMode ? profile.windowedModeScaleShortcut : profile.scaleShortcut;
+static Shortcut& GetShortcutOfKind(Profile& profile, ProfileShortcutKind kind) noexcept {
+	switch (kind) {
+	case ProfileShortcutKind::WindowedModeScale:
+		return profile.windowedModeScaleShortcut;
+	case ProfileShortcutKind::ReducedScale:
+		return profile.reducedScaleShortcut;
+	default:
+		return profile.scaleShortcut;
+	}
 }
 
-void ProfileService::SetProfileShortcut(int profileIdx, bool windowedMode, const Shortcut& value) {
-	Profile& profile = GetProfileOrDefault(profileIdx);
-	Shortcut& shortcut = windowedMode ? profile.windowedModeScaleShortcut : profile.scaleShortcut;
+const Shortcut& ProfileService::GetProfileShortcut(int profileIdx, ProfileShortcutKind kind) noexcept {
+	return GetShortcutOfKind(GetProfileOrDefault(profileIdx), kind);
+}
+
+void ProfileService::SetProfileShortcut(int profileIdx, ProfileShortcutKind kind, const Shortcut& value) {
+	Shortcut& shortcut = GetShortcutOfKind(GetProfileOrDefault(profileIdx), kind);
 	if (shortcut == value) {
 		return;
 	}

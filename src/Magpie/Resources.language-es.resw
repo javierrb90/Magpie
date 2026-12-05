@@ -943,4 +943,19 @@
   <data name="Root_NewProfileFlyout_GeneralProfile.Content" xml:space="preserve">
     <value>Perfil general (sin ventana, solo por atajo)</value>
   </data>
+  <data name="Profile_General_ReducedScaleShortcut.Header" xml:space="preserve">
+    <value>Atajo de escalado a tamaño reducido</value>
+  </data>
+  <data name="Profile_General_ReducedScaleShortcut.Description" xml:space="preserve">
+    <value>Escala la ventana en primer plano a pantalla completa con este perfil, pero la imagen solo ocupa parte de la pantalla y el resto queda en negro</value>
+  </data>
+  <data name="Profile_General_ReducedScaleShortcut_ShortcutControl.Title" xml:space="preserve">
+    <value>Atajo de escalado a tamaño reducido de este perfil</value>
+  </data>
+  <data name="Profile_General_ReducedScaleSize.Header" xml:space="preserve">
+    <value>Tamaño del escalado reducido</value>
+  </data>
+  <data name="Profile_General_ReducedScaleSize.Description" xml:space="preserve">
+    <value>Tamaño de la imagen respecto al máximo que cabe en la pantalla</value>
+  </data>
 </root>

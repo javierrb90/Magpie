@@ -199,6 +199,39 @@
 						</local:ShortcutControl.Action>
 					</local:ShortcutControl>
 				</local:SettingsCard>
+				<local:SettingsCard x:Uid="Profile_General_ReducedScaleShortcut"
+				                    IsWrapEnabled="True">
+					<local:SettingsCard.HeaderIcon>
+						<FontIcon Glyph="&#xE73F;" />
+					</local:SettingsCard.HeaderIcon>
+					<local:ShortcutControl x:Uid="Profile_General_ReducedScaleShortcut_ShortcutControl"
+					                       IsReducedScale="True"
+					                       ProfileIndex="{x:Bind ViewModel.ProfileIndex, Mode=OneWay}">
+						<local:ShortcutControl.Action>
+							<local:ShortcutAction>Scale</local:ShortcutAction>
+						</local:ShortcutControl.Action>
+					</local:ShortcutControl>
+				</local:SettingsCard>
+				<local:SettingsCard x:Uid="Profile_General_ReducedScaleSize"
+				                    IsWrapEnabled="True">
+					<local:SettingsCard.HeaderIcon>
+						<FontIcon Glyph="&#xE740;" />
+					</local:SettingsCard.HeaderIcon>
+					<local:SimpleStackPanel Orientation="Horizontal"
+					                        Spacing="8">
+						<muxc:NumberBox VerticalAlignment="Center"
+						                LargeChange="10"
+						                Loaded="NumberBox_Loaded"
+						                Maximum="100"
+						                Minimum="30"
+						                NumberFormatter="{x:Bind local:App.DoubleFormatter, Mode=OneTime}"
+						                SmallChange="5"
+						                SpinButtonPlacementMode="Inline"
+						                Value="{x:Bind ViewModel.ReducedScalePercent, Mode=TwoWay}" />
+						<TextBlock VerticalAlignment="Center"
+						           Text="%" />
+					</local:SimpleStackPanel>
+				</local:SettingsCard>
 				<local:SettingsCard x:Uid="Profile_General_3DGameMode">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7FC;" />

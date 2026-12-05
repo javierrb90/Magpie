@@ -985,4 +985,19 @@
   <data name="Root_NewProfileFlyout_GeneralProfile.Content" xml:space="preserve">
     <value>General profile (no window, hotkey only)</value>
   </data>
+  <data name="Profile_General_ReducedScaleShortcut.Header" xml:space="preserve">
+    <value>Reduced-size scaling hotkey</value>
+  </data>
+  <data name="Profile_General_ReducedScaleShortcut.Description" xml:space="preserve">
+    <value>Scales the foreground window in fullscreen with this profile, but the image only takes up part of the screen and the rest is black</value>
+  </data>
+  <data name="Profile_General_ReducedScaleShortcut_ShortcutControl.Title" xml:space="preserve">
+    <value>Reduced-size scaling hotkey for this profile</value>
+  </data>
+  <data name="Profile_General_ReducedScaleSize.Header" xml:space="preserve">
+    <value>Reduced-size scaling size</value>
+  </data>
+  <data name="Profile_General_ReducedScaleSize.Description" xml:space="preserve">
+    <value>Size of the image, relative to the largest size that fits on the screen</value>
+  </data>
 </root>

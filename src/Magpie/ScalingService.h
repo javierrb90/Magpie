@@ -2,6 +2,7 @@
 #include "Event.h"
 #include "ScalingOptions.h"
 #include "ScalingRuntime.h"
+#include "Shortcut.h"
 #include "Singleton.h"
 #include <winrt/Magpie.h>
 
@@ -51,7 +52,7 @@ private:
 
 	void _ShortcutService_ShortcutPressed(winrt::Magpie::ShortcutAction action);
 
-	void _ShortcutService_ProfileShortcutPressed(int profileIdx, bool windowedMode);
+	void _ShortcutService_ProfileShortcutPressed(int profileIdx, ProfileShortcutKind kind);
 
 	void _CountDownTimer_Tick(winrt::DispatcherQueueTimer const&, winrt::IInspectable const&);
 
@@ -61,9 +62,10 @@ private:
 
 	void _ScaleForegroundWindow(bool windowedMode);
 
-	void _StartScale(HWND hWnd, const Profile& profile, bool windowedMode, bool force);
+	// reducedScaleFactor > 0: pantalla completa a ese tamaño relativo (resto en negro)
+	void _StartScale(HWND hWnd, const Profile& profile, bool windowedMode, bool force, float reducedScaleFactor = 0.0f);
 
-	ScalingError _StartScaleImpl(HWND hWnd, const Profile& profile, bool windowedMode, bool force);
+	ScalingError _StartScaleImpl(HWND hWnd, const Profile& profile, bool windowedMode, bool force, float reducedScaleFactor);
 
 	std::optional<ScalingRuntime> _scalingRuntime;
 
@@ -71,7 +73,7 @@ private:
 	winrt::DispatcherQueueTimer _checkForegroundTimer{ nullptr };
 
 	Event<winrt::Magpie::ShortcutAction>::EventRevoker _shortcutActivatedRevoker;
-	Event<int, bool>::EventRevoker _profileShortcutActivatedRevoker;
+	Event<int, ProfileShortcutKind>::EventRevoker _profileShortcutActivatedRevoker;
 
 	std::chrono::steady_clock::time_point _timerStartTimePoint;
 

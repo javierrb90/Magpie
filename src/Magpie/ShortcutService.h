@@ -21,7 +21,7 @@ public:
 	}
 
 	// profileIdx < 0 表示默认配置
-	bool IsProfileShortcutError(int profileIdx, bool windowedMode) const noexcept;
+	bool IsProfileShortcutError(int profileIdx, ProfileShortcutKind kind) const noexcept;
 
 	void StopKeyboardHook() noexcept {
 		_isKeyboardHookActive = false;
@@ -32,8 +32,8 @@ public:
 	}
 
 	Event<winrt::Magpie::ShortcutAction> ShortcutActivated;
-	// 参数: 配置文件索引（<0 表示默认配置）、是否为窗口模式缩放
-	Event<int, bool> ProfileShortcutActivated;
+	// 参数: 配置文件索引（<0 表示默认配置）、热键类型
+	Event<int, ProfileShortcutKind> ProfileShortcutActivated;
 
 private:
 	ShortcutService() = default;
@@ -67,7 +67,7 @@ private:
 		Shortcut shortcut;
 		std::chrono::steady_clock::time_point lastFireTime{};
 		int profileIdx = -1;
-		bool windowedMode = false;
+		ProfileShortcutKind kind = ProfileShortcutKind::Scale;
 		bool isError = true;
 	};
 	// 只包含非空的配置文件热键，热键 id 为 PROFILE_HOTKEY_ID_BASE + 索引

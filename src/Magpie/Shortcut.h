@@ -2,6 +2,13 @@
 
 namespace Magpie {
 
+// Fork: tipos de hotkey de perfil
+enum class ProfileShortcutKind {
+	Scale,				// pantalla completa
+	WindowedModeScale,	// en ventana
+	ReducedScale		// pantalla completa a tamaño reducido (resto en negro)
+};
+
 struct Shortcut {
 	bool operator==(const Shortcut&) const noexcept = default;
 

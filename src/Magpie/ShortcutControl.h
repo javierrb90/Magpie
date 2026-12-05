@@ -17,6 +17,9 @@ struct ShortcutControl : ShortcutControlT<ShortcutControl>, wil::notify_property
 	int ProfileIndex() const { return _profileIdx; }
 	void ProfileIndex(int value);
 
+	bool IsReducedScale() const { return _isReducedScale; }
+	void IsReducedScale(bool value);
+
 	hstring Title() const { return _title; }
 	void Title(hstring value);
 
@@ -37,10 +40,13 @@ private:
 		return _profileIdx != NO_PROFILE;
 	}
 
+	::Magpie::ProfileShortcutKind _ProfileShortcutKind() const noexcept;
+
 	static constexpr int NO_PROFILE = std::numeric_limits<int>::min();
 
 	ShortcutAction _action = ShortcutAction::COUNT_OR_NONE;
 	int _profileIdx = NO_PROFILE;
+	bool _isReducedScale = false;
 	hstring _title;
 
 	::Magpie::Event<winrt::Magpie::ShortcutAction>::EventRevoker _shortcutChangedRevoker;

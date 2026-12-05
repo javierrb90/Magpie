@@ -665,6 +665,23 @@ void ProfileViewModel::MaxFrameRate(double value) {
 	RaisePropertyChanged(L"MaxFrameRate");
 }
 
+double ProfileViewModel::ReducedScalePercent() const noexcept {
+	return std::round(_data->reducedScaleFactor * 100.0);
+}
+
+void ProfileViewModel::ReducedScalePercent(double value) {
+	// 用户已清空数字框则重置为 80%
+	const float factor = std::isnan(value) ? 0.8f : std::clamp((float)value, 30.0f, 100.0f) / 100.0f;
+	if (_data->reducedScaleFactor == factor) {
+		return;
+	}
+
+	_data->reducedScaleFactor = factor;
+	AppSettings::Get().SaveAsync();
+
+	RaisePropertyChanged(L"ReducedScalePercent");
+}
+
 bool ProfileViewModel::IsCaptureTitleBar() const noexcept {
 	return _data->IsCaptureTitleBar();
 }

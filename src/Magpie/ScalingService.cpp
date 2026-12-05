@@ -131,7 +131,7 @@ void ScalingService::_ShortcutService_ShortcutPressed(ShortcutAction action) {
 	}
 }
 
-void ScalingService::_ShortcutService_ProfileShortcutPressed(int profileIdx, bool windowedMode) {
+void ScalingService::_ShortcutService_ProfileShortcutPressed(int profileIdx, ProfileShortcutKind kind) {
 	if (_scalingRuntime->State() == ScalingState::Scaling) {
 		// 正在缩放时按下配置文件热键结束缩放
 		_scalingRuntime->Stop();
@@ -145,7 +145,11 @@ void ScalingService::_ShortcutService_ProfileShortcutPressed(int profileIdx, boo
 
 	// 无视配置文件的匹配规则，使用此配置文件缩放前台窗口
 	const Profile& profile = ProfileService::Get().GetProfileOrDefault(profileIdx);
-	_StartScale(hWnd, profile, windowedMode, false);
+	if (kind == ProfileShortcutKind::ReducedScale) {
+		_StartScale(hWnd, profile, false, false, profile.reducedScaleFactor);
+	} else {
+		_StartScale(hWnd, profile, kind == ProfileShortcutKind::WindowedModeScale, false);
+	}
 }
 
 void ScalingService::_CountDownTimer_Tick(winrt::DispatcherQueueTimer const&, winrt::IInspectable const&) {
@@ -319,16 +323,16 @@ void ScalingService::_ScaleForegroundWindow(bool windowedMode) {
 	_StartScale(hWnd, profile, windowedMode, false);
 }
 
-void ScalingService::_StartScale(HWND hWnd, const Profile& profile, bool windowedMode, bool force) {
+void ScalingService::_StartScale(HWND hWnd, const Profile& profile, bool windowedMode, bool force, float reducedScaleFactor) {
 	assert(hWnd);
 
-	const ScalingError error = _StartScaleImpl(hWnd, profile, windowedMode, force);
+	const ScalingError error = _StartScaleImpl(hWnd, profile, windowedMode, force, reducedScaleFactor);
 	if (error != ScalingError::NoError) {
 		ShowError(hWnd, error);
 	}
 }
 
-ScalingError ScalingService::_StartScaleImpl(HWND hWnd, const Profile& profile, bool windowedMode, bool force) {
+ScalingError ScalingService::_StartScaleImpl(HWND hWnd, const Profile& profile, bool windowedMode, bool force, float reducedScaleFactor) {
 	// ScalingRuntime::Start 会检查是否正在缩放，这里提前检查以避免无效操作
 	if (!force && _scalingRuntime->State() == ScalingState::Scaling) {
 		return ScalingError::NoError;
@@ -364,6 +368,36 @@ ScalingError ScalingService::_StartScaleImpl(HWND hWnd, const Profile& profile, 
 	options.effects.reserve(effects.size());
 	for (const EffectItem& effectItem : effects) {
 		options.effects.push_back((EffectOption)effectItem);
+	}
+
+	// Fork: escalado a tamaño reducido. El efecto que escala la imagen pasa a ajustarse a una
+	// fracción del tamaño máximo que cabe en pantalla; el resto de la pantalla queda en negro.
+	if (reducedScaleFactor > 0.0f && !windowedMode) {
+		// Se elige el último efecto que ya escala (el escalador configurado por el usuario);
+		// si ninguno escala, el último que puede hacerlo.
+		EffectOption* target = nullptr;
+		for (auto it = options.effects.rbegin(); it != options.effects.rend(); ++it) {
+			if (it->HasScale()) {
+				target = &*it;
+				break;
+			}
+		}
+		if (!target) {
+			for (size_t i = effects.size(); i-- > 0;) {
+				const EffectInfo* effectInfo = EffectsService::Get().GetEffect(effects[i].name);
+				if (effectInfo && effectInfo->CanScale()) {
+					target = &options.effects[i];
+					break;
+				}
+			}
+		}
+
+		if (target) {
+			target->scalingType = ScalingType::Fit;
+			target->scale = { reducedScaleFactor, reducedScaleFactor };
+		} else {
+			Logger::Get().Warn("缩小缩放: 没有可以缩放的效果");
+		}
 	}
 
 	// 尝试启用触控支持
