@@ -21,6 +21,8 @@ on:
         'scripts/publish.py',
         'src/**',
       ]
+  # Fork: permite lanzar la compilación a mano si un push no la dispara
+  workflow_dispatch:
 
 jobs:
   build:
