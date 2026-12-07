@@ -13,6 +13,8 @@ struct ProfilePage : ProfilePageT<ProfilePage> {
 
 	void ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&);
 
+	void ReducedScaleShortcutControl_Loaded(IInspectable const& sender, RoutedEventArgs const&);
+
 	void NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&);
 
 	void InitialWindowedScaleFactorComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&);

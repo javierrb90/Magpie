@@ -204,13 +204,33 @@
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE73F;" />
 					</local:SettingsCard.HeaderIcon>
-					<local:ShortcutControl x:Name="ReducedScaleShortcutControl"
-					                       x:Uid="Profile_General_ReducedScaleShortcut_ShortcutControl"
+					<local:ShortcutControl x:Uid="Profile_General_ReducedScaleShortcut_ShortcutControl"
+					                       Loaded="ReducedScaleShortcutControl_Loaded"
 					                       ProfileIndex="{x:Bind ViewModel.ProfileIndex, Mode=OneWay}">
 						<local:ShortcutControl.Action>
 							<local:ShortcutAction>Scale</local:ShortcutAction>
 						</local:ShortcutControl.Action>
 					</local:ShortcutControl>
+				</local:SettingsCard>
+				<local:SettingsCard x:Uid="Profile_General_ReducedScaleSize"
+				                    IsWrapEnabled="True">
+					<local:SettingsCard.HeaderIcon>
+						<FontIcon Glyph="&#xE740;" />
+					</local:SettingsCard.HeaderIcon>
+					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
+					          SelectedIndex="{x:Bind ViewModel.ReducedScaleIndex, Mode=TwoWay}">
+						<ComboBoxItem Content="50 %" />
+						<ComboBoxItem Content="55 %" />
+						<ComboBoxItem Content="60 %" />
+						<ComboBoxItem Content="65 %" />
+						<ComboBoxItem Content="70 %" />
+						<ComboBoxItem Content="75 %" />
+						<ComboBoxItem Content="80 %" />
+						<ComboBoxItem Content="85 %" />
+						<ComboBoxItem Content="90 %" />
+						<ComboBoxItem Content="95 %" />
+						<ComboBoxItem Content="100 %" />
+					</ComboBox>
 				</local:SettingsCard>
 				<local:SettingsCard x:Uid="Profile_General_3DGameMode">
 					<local:SettingsCard.HeaderIcon>

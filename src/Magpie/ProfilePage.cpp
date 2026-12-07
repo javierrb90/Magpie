@@ -17,13 +17,18 @@ namespace winrt::Magpie::implementation {
 void ProfilePage::OnNavigatedTo(Navigation::NavigationEventArgs const& args) {
 	int profileIdx = args.Parameter().try_as<int>().value();
 	_viewModel = make_self<ProfileViewModel>(profileIdx);
-
-	// Fork: se asigna aquí y no en XAML porque IsReducedScale no es una DependencyProperty
-	ReducedScaleShortcutControl().IsReducedScale(true);
 }
 
 void ProfilePage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) {
 	ControlHelper::ComboBox_DropDownOpened(sender);
+}
+
+// Fork: se marca en Loaded (desde sender) y no en OnNavigatedTo: alli el control con x:Name
+// aun no existia y la pagina se cerraba con una lectura de puntero nulo
+void ProfilePage::ReducedScaleShortcutControl_Loaded(IInspectable const& sender, RoutedEventArgs const&) {
+	if (auto control = sender.try_as<winrt::Magpie::ShortcutControl>()) {
+		control.IsReducedScale(true);
+	}
 }
 
 void ProfilePage::NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&) {
