@@ -17,6 +17,7 @@ struct ShortcutControl : ShortcutControlT<ShortcutControl>, wil::notify_property
 	int ProfileIndex() const { return _profileIdx; }
 	void ProfileIndex(int value);
 
+	// Fork: no está en el IDL; ProfilePage lo llama a través de get_self
 	bool IsReducedScale() const { return _isReducedScale; }
 	void IsReducedScale(bool value);
 

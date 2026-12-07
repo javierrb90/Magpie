@@ -683,8 +683,6 @@ void ProfileViewModel::ReducedScaleIndex(int value) {
 
 	_data->reducedScaleFactor = factor;
 	AppSettings::Get().SaveAsync();
-
-	RaisePropertyChanged(L"ReducedScaleIndex");
 }
 
 bool ProfileViewModel::IsCaptureTitleBar() const noexcept {

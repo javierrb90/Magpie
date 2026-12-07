@@ -14,8 +14,6 @@ namespace Magpie {
 		// 设置后热键属于该配置文件（-1 为默认配置），Action 为 Scale 或 WindowedModeScale。
 		// 未设置时（Int32 最小值）为全局热键。
 		Int32 ProfileIndex;
-		// Fork: con ProfileIndex y Action = Scale, la hotkey es la de escalado a tamaño reducido
-		Boolean IsReducedScale;
 		String Title;
 	}
 }

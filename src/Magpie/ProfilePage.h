@@ -15,6 +15,10 @@ struct ProfilePage : ProfilePageT<ProfilePage> {
 
 	void ReducedScaleShortcutControl_Loaded(IInspectable const& sender, RoutedEventArgs const&);
 
+	void ReducedScaleComboBox_Loaded(IInspectable const& sender, RoutedEventArgs const&);
+
+	void ReducedScaleComboBox_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const&);
+
 	void NumberBox_Loaded(IInspectable const& sender, RoutedEventArgs const&);
 
 	void InitialWindowedScaleFactorComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&);
@@ -39,6 +43,8 @@ struct ProfilePage : ProfilePageT<ProfilePage> {
 
 private:
 	com_ptr<ProfileViewModel> _viewModel;
+	// Fork: evita guardar el tamaño mientras se rellena el ComboBox
+	bool _isLoadingReducedScale = false;
 };
 
 }

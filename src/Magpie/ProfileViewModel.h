@@ -129,6 +129,7 @@ struct ProfileViewModel : ProfileViewModelT<ProfileViewModel>,
 	double MaxFrameRate() const noexcept;
 	void MaxFrameRate(double value);
 
+	// Fork: no está en el IDL; ProfilePage lo usa desde código (sin x:Bind)
 	int ReducedScaleIndex() const noexcept;
 	void ReducedScaleIndex(int value);
 

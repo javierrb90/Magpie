@@ -218,7 +218,8 @@
 						<FontIcon Glyph="&#xE740;" />
 					</local:SettingsCard.HeaderIcon>
 					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
-					          SelectedIndex="{x:Bind ViewModel.ReducedScaleIndex, Mode=TwoWay}">
+					          Loaded="ReducedScaleComboBox_Loaded"
+					          SelectionChanged="ReducedScaleComboBox_SelectionChanged">
 						<ComboBoxItem Content="50 %" />
 						<ComboBoxItem Content="55 %" />
 						<ComboBoxItem Content="60 %" />

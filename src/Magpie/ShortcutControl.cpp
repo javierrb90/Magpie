@@ -135,7 +135,6 @@ void ShortcutControl::IsReducedScale(bool value) {
 	}
 
 	_isReducedScale = value;
-	RaisePropertyChanged(L"IsReducedScale");
 
 	_UpdateShortcut();
 }
