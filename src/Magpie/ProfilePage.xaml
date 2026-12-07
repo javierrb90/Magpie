@@ -199,39 +199,6 @@
 						</local:ShortcutControl.Action>
 					</local:ShortcutControl>
 				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Profile_General_ReducedScaleShortcut"
-				                    IsWrapEnabled="True">
-					<local:SettingsCard.HeaderIcon>
-						<FontIcon Glyph="&#xE73F;" />
-					</local:SettingsCard.HeaderIcon>
-					<local:ShortcutControl x:Name="ReducedScaleShortcutControl"
-					                       x:Uid="Profile_General_ReducedScaleShortcut_ShortcutControl"
-					                       ProfileIndex="{x:Bind ViewModel.ProfileIndex, Mode=OneWay}">
-						<local:ShortcutControl.Action>
-							<local:ShortcutAction>Scale</local:ShortcutAction>
-						</local:ShortcutControl.Action>
-					</local:ShortcutControl>
-				</local:SettingsCard>
-				<local:SettingsCard x:Uid="Profile_General_ReducedScaleSize"
-				                    IsWrapEnabled="True">
-					<local:SettingsCard.HeaderIcon>
-						<FontIcon Glyph="&#xE740;" />
-					</local:SettingsCard.HeaderIcon>
-					<ComboBox DropDownOpened="ComboBox_DropDownOpened"
-					          SelectedIndex="{x:Bind ViewModel.ReducedScaleIndex, Mode=TwoWay}">
-						<x:String>50 %</x:String>
-						<x:String>55 %</x:String>
-						<x:String>60 %</x:String>
-						<x:String>65 %</x:String>
-						<x:String>70 %</x:String>
-						<x:String>75 %</x:String>
-						<x:String>80 %</x:String>
-						<x:String>85 %</x:String>
-						<x:String>90 %</x:String>
-						<x:String>95 %</x:String>
-						<x:String>100 %</x:String>
-					</ComboBox>
-				</local:SettingsCard>
 				<local:SettingsCard x:Uid="Profile_General_3DGameMode">
 					<local:SettingsCard.HeaderIcon>
 						<FontIcon Glyph="&#xE7FC;" />

@@ -17,9 +17,6 @@ namespace winrt::Magpie::implementation {
 void ProfilePage::OnNavigatedTo(Navigation::NavigationEventArgs const& args) {
 	int profileIdx = args.Parameter().try_as<int>().value();
 	_viewModel = make_self<ProfileViewModel>(profileIdx);
-
-	// Fork: se asigna aquí y no en XAML porque IsReducedScale no es una DependencyProperty
-	ReducedScaleShortcutControl().IsReducedScale(true);
 }
 
 void ProfilePage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) {
