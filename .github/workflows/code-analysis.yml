@@ -5,6 +5,8 @@ permissions:
 
 on:
   push:
+    # Fork: el análisis de código solo se lanza a mano (workflow_dispatch) para ahorrar cuota
+    branches: ['__never__']
     paths:
       [
         '.github/workflows/code-analysis.yml',
