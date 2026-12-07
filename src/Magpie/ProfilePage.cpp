@@ -18,10 +18,7 @@ namespace winrt::Magpie::implementation {
 
 void ProfilePage::OnNavigatedTo(Navigation::NavigationEventArgs const& args) {
 	int profileIdx = args.Parameter().try_as<int>().value();
-	::Magpie::Logger::Get().Info(fmt::format("[fork] ProfilePage::OnNavigatedTo {}", profileIdx));
 	_viewModel = make_self<ProfileViewModel>(profileIdx);
-	::Magpie::Logger::Get().Info("[fork] ProfilePage::OnNavigatedTo fin");
-	::Magpie::Logger::Get().Flush();
 }
 
 void ProfilePage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) {
@@ -31,8 +28,6 @@ void ProfilePage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectab
 // Fork: se marca en Loaded (desde sender) y no en OnNavigatedTo, donde el control aún no
 // existía. IsReducedScale no está en el IDL: se llama a la implementación con get_self.
 void ProfilePage::ReducedScaleShortcutControl_Loaded(IInspectable const& sender, RoutedEventArgs const&) {
-	::Magpie::Logger::Get().Info("[fork] ReducedScaleShortcutControl_Loaded");
-	::Magpie::Logger::Get().Flush();
 	try {
 		if (auto control = sender.try_as<winrt::Magpie::ShortcutControl>()) {
 			get_self<ShortcutControl>(control)->IsReducedScale(true);
@@ -42,14 +37,10 @@ void ProfilePage::ReducedScaleShortcutControl_Loaded(IInspectable const& sender,
 	} catch (...) {
 		::Magpie::Logger::Get().Error("[fork] ReducedScaleShortcutControl_Loaded: excepción desconocida");
 	}
-	::Magpie::Logger::Get().Info("[fork] ReducedScaleShortcutControl_Loaded fin");
-	::Magpie::Logger::Get().Flush();
 }
 
 // Fork: el tamaño se rellena y se guarda desde código en lugar de con x:Bind
 void ProfilePage::ReducedScaleComboBox_Loaded(IInspectable const& sender, RoutedEventArgs const&) {
-	::Magpie::Logger::Get().Info("[fork] ReducedScaleComboBox_Loaded");
-	::Magpie::Logger::Get().Flush();
 	try {
 		if (auto comboBox = sender.try_as<ComboBox>(); comboBox && _viewModel) {
 			_isLoadingReducedScale = true;
@@ -63,8 +54,6 @@ void ProfilePage::ReducedScaleComboBox_Loaded(IInspectable const& sender, Routed
 		_isLoadingReducedScale = false;
 		::Magpie::Logger::Get().Error("[fork] ReducedScaleComboBox_Loaded: excepción desconocida");
 	}
-	::Magpie::Logger::Get().Info("[fork] ReducedScaleComboBox_Loaded fin");
-	::Magpie::Logger::Get().Flush();
 }
 
 void ProfilePage::ReducedScaleComboBox_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const&) {

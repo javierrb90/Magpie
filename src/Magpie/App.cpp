@@ -72,50 +72,12 @@ static void IncreaseTimerResolution() noexcept {
 	);
 }
 
-// Fork (diagnóstico): registra en el log dónde se lanza cada E_NOINTERFACE de C++/WinRT,
-// con la pila como módulo+desplazamiento, para encontrar el cierre al abrir un perfil.
-static void __stdcall ForkThrowHresultHandler(
-	uint32_t lineNumber,
-	char const* fileName,
-	char const* functionName,
-	void* /*returnAddress*/,
-	winrt::hresult const result
-) noexcept {
-	if (result != E_NOINTERFACE) {
-		return;
-	}
-
-	std::string msg = fmt::format("[fork] throw 0x{:08X} en {}:{} ({})", (uint32_t)(int32_t)result,
-		fileName ? fileName : "?", lineNumber, functionName ? functionName : "?");
-
-	void* frames[48]{};
-	const USHORT count = CaptureStackBackTrace(0, (DWORD)std::size(frames), frames, nullptr);
-	for (USHORT i = 0; i < count; ++i) {
-		HMODULE hMod = NULL;
-		char modName[MAX_PATH] = "?";
-		if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-			(LPCSTR)frames[i], &hMod) && hMod) {
-			char path[MAX_PATH]{};
-			if (GetModuleFileNameA(hMod, path, MAX_PATH)) {
-				const char* slash = strrchr(path, '\\');
-				strcpy_s(modName, slash ? slash + 1 : path);
-			}
-		}
-		msg += fmt::format("\n\t{}+0x{:x}", modName, (uintptr_t)frames[i] - (uintptr_t)hMod);
-	}
-
-	Logger::Get().Error(msg);
-	Logger::Get().Flush();
-}
-
 App& App::Get() {
 	static com_ptr<App> instance = make_self<App>();
 	return *instance;
 }
 
 App::App() {
-	winrt_throw_hresult_handler = ForkThrowHresultHandler;
-
 	UnhandledException([](IInspectable const&, UnhandledExceptionEventArgs const& e) {
 		Logger::Get().ComCritical(StrHelper::Concat("未处理的异常: ",
 			StrHelper::UTF16ToUTF8(e.Message())), e.Exception().value);
